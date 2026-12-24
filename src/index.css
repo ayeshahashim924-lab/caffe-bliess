@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --espresso-base: #1b0f0a;
+    --espresso-surface: #25150e;
+    --espresso-elevated: #2f1b12;
+    --cream-ink: #f6e7d0;
+    --caramel: #d99a5b;
+    --gold: #f5c76a;
+    --blush: #ffb8c6;
+  }
+
+  html {
+    background-color: #1b0f0a;
+    color: #f6e7d0;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #1b0f0a;
+    color: #f6e7d0;
+  }
+
+  @media (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor body,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea,
+    html.has-custom-cursor [role="button"] {
+      cursor: none !important;
+    }
+  }
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   REAL GLITTER TEXT EFFECT (Gold, Rose & Cream Shimmer + Specular Micro-Dots)
+   ============================================================================ */
+.glitter-text {
+  position: relative;
+  display: inline-block;
+  background-image:
+    radial-gradient(circle at 18% 35%, rgba(255, 255, 255, 0.95) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 46% 68%, rgba(255, 255, 255, 0.9) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.92) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 88% 62%, rgba(255, 255, 255, 0.85) 0 0.9px, transparent 1.4px),
+    linear-gradient(
+      115deg,
+      #f5c76a 0%,
+      #f6e7d0 18%,
+      #ffb8c6 34%,
+      #fff8eb 48%,
+      #f5c76a 62%,
+      #d99a5b 78%,
+      #ffb8c6 90%,
+      #f5c76a 100%
+    );
+  background-size: 64px 64px, 48px 48px, 56px 56px, 42px 42px, 260% 100%;
+  background-position: 0 0, 12px 8px, 24px 18px, 6px 26px, 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(245, 199, 106, 0.24));
+  animation: glitter-shimmer 7.5s ease-in-out infinite;
+  padding-inline: 0.08em;
+}
+
+@keyframes glitter-shimmer {
+  0% {
+    background-position: 0 0, 12px 8px, 24px 18px, 6px 26px, 0% 50%;
+  }
+  50% {
+    background-position: 32px 16px, -16px 24px, 48px 6px, 28px -12px, 100% 50%;
+  }
+  100% {
+    background-position: 0 0, 12px 8px, 24px 18px, 6px 26px, 0% 50%;
+  }
+}
+
+/* Twinkling 4-point stars around the brand name */
+.glitter-star {
+  position: absolute;
+  pointer-events: none;
+  color: #fff6e0;
+  animation: star-twinkle var(--twinkle-dur, 3.2s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(45deg);
+  }
+}
+
+/* ============================================================================
+   PHOTOGRAPHY LIGHT-SWEEP SHINE & LUXURY GOLD BORDER
+   ============================================================================ */
+.luxury-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(245, 199, 106, 0.24);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+.luxury-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(246, 231, 208, 0.08) 42%,
+    rgba(245, 199, 106, 0.22) 50%,
+    rgba(255, 184, 198, 0.08) 58%,
+    transparent 80%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.group:hover .luxury-photo-frame::after,
+.luxury-photo-frame:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+/* ============================================================================
+   HERO STEAM RISING ANIMATION
+   ============================================================================ */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) translateX(0px) scaleX(0.85) scaleY(0.75);
+  }
+  22% {
+    opacity: 0.55;
+  }
+  65% {
+    opacity: 0.28;
+    transform: translateY(-48px) translateX(var(--steam-drift, 10px)) scaleX(1.25) scaleY(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-92px) translateX(calc(var(--steam-drift, 10px) * -0.5)) scaleX(1.45) scaleY(1.3);
+  }
+}
+
+.steam-plume {
+  animation: steam-rise var(--steam-dur, 4.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  animation-delay: var(--steam-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* ============================================================================
+   LOADING SCREEN ESPRESSO FILL
+   ============================================================================ */
+@keyframes fill-cup {
+  0% {
+    transform: translateY(100%);
+  }
+  75% {
+    transform: translateY(14%);
+  }
+  100% {
+    transform: translateY(14%);
+  }
+}
+
+.espresso-liquid-fill {
+  animation: fill-cup 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes blur-logo-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.blur-logo-reveal {
+  animation: blur-logo-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================================================
+   SCROLL REVEAL & HORIZONTAL MARQUEE
+   ============================================================================ */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  animation: gallery-marquee 42s linear infinite;
+}
+
+.gallery-wrapper:hover .gallery-track,
+.gallery-wrapper:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   REDUCED MOTION SUPPORT
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .glitter-text,
+  .glitter-star,
+  .steam-plume,
+  .gallery-track,
+  .espresso-liquid-fill,
+  .blur-logo-reveal {
+    animation: none !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  .luxury-photo-frame::after {
+    display: none;
+  }
+}
